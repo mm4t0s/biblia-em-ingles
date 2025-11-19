@@ -3,26 +3,30 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
 import CoverPage from "@/components/pages/CoverPage";
-import HowToUsePage from "@/components/pages/HowToUsePage";
-import VocabularyPage1 from "@/components/pages/VocabularyPage1";
-import VocabularyPage2 from "@/components/pages/VocabularyPage2";
-import VersesPage from "@/components/pages/VersesPage";
-import TracePage from "@/components/pages/TracePage";
-import GamePage from "@/components/pages/GamePage";
-import ChallengePage from "@/components/pages/ChallengePage";
+import OrientationPage from "@/components/pages/OrientationPage";
+import VocabularyQuizPage from "@/components/pages/VocabularyQuizPage";
+import CompleteSentencesPage from "@/components/pages/CompleteSentencesPage";
+import StoryPage from "@/components/pages/StoryPage";
+import ColoringPage from "@/components/pages/ColoringPage";
+import ConnectionReflectionPage from "@/components/pages/ConnectionReflectionPage";
+import TraceCreatePage from "@/components/pages/TraceCreatePage";
+import WordSearchPage from "@/components/pages/WordSearchPage";
+import FamilyChallengePage from "@/components/pages/FamilyChallengePage";
 
 const Index = () => {
   const [currentPage, setCurrentPage] = useState(0);
 
   const pages = [
     <CoverPage key="cover" />,
-    <HowToUsePage key="howto" />,
-    <VocabularyPage1 key="vocab1" />,
-    <VocabularyPage2 key="vocab2" />,
-    <VersesPage key="verses" />,
-    <TracePage key="trace" />,
-    <GamePage key="game" />,
-    <ChallengePage key="challenge" />,
+    <OrientationPage key="orientation" />,
+    <VocabularyQuizPage key="vocab-quiz" />,
+    <CompleteSentencesPage key="complete" />,
+    <StoryPage key="story" />,
+    <ColoringPage key="coloring" />,
+    <ConnectionReflectionPage key="connection" />,
+    <TraceCreatePage key="trace-create" />,
+    <WordSearchPage key="word-search" />,
+    <FamilyChallengePage key="family" />,
   ];
 
   const nextPage = () => {

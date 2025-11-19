@@ -14,13 +14,13 @@ const CoverPage = () => {
 
         <div className="space-y-6 max-w-2xl mx-auto">
           <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-            Palavrinhas bíblicas, versículos simples e atividades para aprender inglês e fé brincando.
+            Palavras, desafios, desenhos e histórias para aprender inglês com a Palavra de Deus.
           </p>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border">
           <p className="text-sm md:text-base text-muted-foreground">
-            Indicado para crianças a partir de 6 anos. Use em família, na célula, no culto infantil ou na escola bíblica.
+            Indicado para crianças de 7 a 11 anos. Use em família, na célula, no culto infantil ou na escola bíblica.
           </p>
         </div>
       </div>
