@@ -24,34 +24,34 @@ const WordSearchPage = () => {
   const colors = ['bg-love/10', 'bg-heaven/10', 'bg-light/10', 'bg-growth/10', 'bg-purple/10', 'bg-pink/10'];
 
   return (
-    <div className="h-full flex flex-col justify-start space-y-3 px-2 overflow-y-auto">
-      <div className="flex items-center gap-3">
-        <div className="bg-gradient-to-r from-orange to-light p-2 rounded-xl">
-          <Search className="h-6 w-6 text-foreground" />
+    <div className="h-full flex flex-col justify-start space-y-2 sm:space-y-3 px-1 sm:px-2 overflow-y-auto">
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
+        <div className="bg-gradient-to-r from-orange to-light p-1.5 sm:p-2 rounded-lg sm:rounded-xl">
+          <Search className="h-4 w-4 sm:h-6 sm:w-6 text-foreground" />
         </div>
-        <h2 className="text-2xl font-black bg-gradient-to-r from-orange to-light text-transparent bg-clip-text">
+        <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-orange to-light text-transparent bg-clip-text text-center">
           🔍 Caça-Palavras Bíblico!
         </h2>
       </div>
 
-      <div className="bg-gradient-to-r from-light/20 to-orange/10 p-2 rounded-xl flex items-start gap-2">
-        <Lightbulb className="h-5 w-5 text-light flex-shrink-0" />
-        <p className="text-xs text-foreground">
-          <strong>Instruções:</strong> Encontre as palavras em inglês escondidas! Elas podem estar na horizontal (→) ou vertical (↓). Circule quando encontrar! 🎯
+      <div className="bg-gradient-to-r from-light/20 to-orange/10 p-1.5 sm:p-2 rounded-lg sm:rounded-xl flex items-center justify-center gap-1 sm:gap-2">
+        <Lightbulb className="h-3 w-3 sm:h-5 sm:w-5 text-light flex-shrink-0" />
+        <p className="text-[9px] sm:text-xs text-foreground text-center">
+          Encontre as palavras! Podem estar na horizontal (→) ou vertical (↓). Circule quando encontrar! 🎯
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2">
-          <h3 className="text-sm font-bold text-foreground text-center bg-primary/10 py-1 rounded-lg flex items-center justify-center gap-1">
-            <Star className="h-4 w-4 text-primary" />
-            Palavras para encontrar:
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
+        <div className="space-y-1.5 sm:space-y-2">
+          <h3 className="text-[10px] sm:text-sm font-bold text-foreground text-center bg-primary/10 py-0.5 sm:py-1 rounded-lg flex items-center justify-center gap-1">
+            <Star className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
+            Palavras:
           </h3>
           <div className="grid grid-cols-2 gap-1">
             {words.map((item, index) => (
               <div
                 key={index}
-                className={`${item.color} border-2 p-2 rounded-xl text-center font-black text-sm hover:scale-105 transition-transform`}
+                className={`${item.color} border p-1 sm:p-2 rounded-lg sm:rounded-xl text-center font-black text-[10px] sm:text-sm`}
               >
                 {item.word}
               </div>
@@ -59,15 +59,15 @@ const WordSearchPage = () => {
           </div>
         </div>
 
-        <div className="bg-card p-3 rounded-xl border-4 border-primary/20 shadow-lg">
-          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${grid[0].length}, 1fr)` }}>
+        <div className="bg-card p-1.5 sm:p-3 rounded-lg sm:rounded-xl border-2 sm:border-4 border-primary/20 shadow-lg">
+          <div className="grid gap-0.5" style={{ gridTemplateColumns: `repeat(${grid[0].length}, 1fr)` }}>
             {grid.map((row, rowIndex) =>
               row.map((letter, colIndex) => (
                 <div
                   key={`${rowIndex}-${colIndex}`}
-                  className={`aspect-square ${colors[(rowIndex + colIndex) % colors.length]} border border-primary/10 rounded flex items-center justify-center hover:bg-primary/20 transition-colors`}
+                  className={`aspect-square ${colors[(rowIndex + colIndex) % colors.length]} border border-primary/10 rounded flex items-center justify-center`}
                 >
-                  <span className="text-sm font-black text-foreground">{letter}</span>
+                  <span className="text-[8px] sm:text-sm font-black text-foreground">{letter}</span>
                 </div>
               ))
             )}
@@ -75,10 +75,10 @@ const WordSearchPage = () => {
         </div>
       </div>
 
-      <div className="bg-gradient-to-r from-growth/20 to-teal/10 p-3 rounded-xl border-l-4 border-growth flex items-center gap-2">
-        <span className="text-lg">💡</span>
-        <p className="text-xs text-foreground font-medium">
-          <strong>Dica:</strong> Comece procurando a primeira letra de cada palavra e veja se as outras seguem na mesma direção!
+      <div className="bg-gradient-to-r from-growth/20 to-teal/10 p-2 sm:p-3 rounded-lg sm:rounded-xl border-l-4 border-growth flex items-center justify-center gap-2">
+        <span className="text-sm sm:text-lg">💡</span>
+        <p className="text-[9px] sm:text-xs text-foreground font-medium text-center">
+          <strong>Dica:</strong> Comece pela primeira letra de cada palavra!
         </p>
       </div>
     </div>
