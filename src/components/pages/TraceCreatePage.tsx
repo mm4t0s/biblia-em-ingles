@@ -1,72 +1,79 @@
+import { PenTool, Lightbulb, Sparkles } from "lucide-react";
+
 const TraceCreatePage = () => {
-  const words = ["LOVE", "FAITH", "PEACE", "HOPE", "PRAYER"];
+  const words = [
+    { word: "LOVE", color: "text-love border-love/30" },
+    { word: "FAITH", color: "text-purple border-purple/30" },
+    { word: "PEACE", color: "text-heaven border-heaven/30" },
+    { word: "HOPE", color: "text-growth border-growth/30" },
+    { word: "PRAYER", color: "text-teal border-teal/30" }
+  ];
 
   return (
-    <div className="h-full flex flex-col justify-start space-y-6 px-4 overflow-y-auto">
-      <h2 className="text-4xl font-bold text-primary mb-2">Escreva e crie sua própria frase</h2>
+    <div className="h-full flex flex-col justify-start space-y-3 px-2 overflow-y-auto">
+      <div className="flex items-center gap-3">
+        <div className="bg-gradient-to-r from-teal to-growth p-2 rounded-xl">
+          <PenTool className="h-6 w-6 text-primary-foreground" />
+        </div>
+        <h2 className="text-2xl font-black bg-gradient-to-r from-teal to-growth text-transparent bg-clip-text">
+          ✏️ Escreva e Crie!
+        </h2>
+      </div>
 
-      <div className="space-y-6">
-        <div className="bg-heaven/15 p-6 rounded-lg">
-          <h3 className="text-2xl font-bold text-primary mb-4">✏️ Parte 1: Trace</h3>
-          <p className="text-base text-foreground font-medium mb-4">
-            Contorne cada palavra em inglês com cuidado e depois copie na linha abaixo:
-          </p>
-
-          <div className="space-y-5">
-            {words.map((word, index) => (
-              <div key={index} className="space-y-2">
-                <div className="bg-card border-2 border-dashed border-primary/30 p-4 rounded-lg">
-                  <p className="text-3xl font-bold text-primary tracking-widest text-center opacity-40">
-                    {word}
-                  </p>
-                </div>
-                <div className="bg-card border-2 border-muted p-4 rounded-lg">
-                  <div className="border-b-2 border-dashed border-muted-foreground/30 h-12"></div>
-                </div>
+      <div className="bg-gradient-to-r from-heaven/10 to-teal/10 p-3 rounded-xl border-2 border-heaven/30">
+        <h3 className="text-base font-bold text-foreground mb-2 flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-heaven" />
+          Parte 1: Trace (contorne e copie)
+        </h3>
+        
+        <div className="grid grid-cols-5 gap-2">
+          {words.map((item, index) => (
+            <div key={index} className="space-y-1">
+              <div className={`bg-card border-2 border-dashed ${item.color} p-2 rounded-lg`}>
+                <p className={`text-lg font-black tracking-wider text-center opacity-30 ${item.color.split(' ')[0]}`}>
+                  {item.word}
+                </p>
               </div>
-            ))}
+              <div className="bg-card border-2 border-muted p-2 rounded-lg h-8">
+                <div className="border-b-2 border-dashed border-muted-foreground/20 h-full"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-br from-light/15 via-pink/10 to-love/15 p-3 rounded-xl border-2 border-accent/30">
+        <h3 className="text-base font-bold text-foreground mb-2 flex items-center gap-2">
+          <Lightbulb className="h-4 w-4 text-light" />
+          Parte 2: Create (crie sua frase!)
+        </h3>
+        
+        <p className="text-sm text-foreground mb-2">
+          Escolha uma palavra e crie uma frase simples. Pode misturar inglês e português! 🌟
+        </p>
+
+        <div className="bg-card p-2 rounded-lg mb-2">
+          <p className="text-xs font-bold text-muted-foreground mb-1">Exemplos:</p>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="bg-heaven/20 px-2 py-1 rounded-full">"Jesus gives me <strong>PEACE</strong>."</span>
+            <span className="bg-purple/20 px-2 py-1 rounded-full">"Eu tenho <strong>FAITH</strong> in God."</span>
+            <span className="bg-love/20 px-2 py-1 rounded-full">"God's <strong>LOVE</strong> é para sempre."</span>
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-light/20 via-love/15 to-growth/15 p-6 rounded-xl border-2 border-accent/30">
-          <h3 className="text-2xl font-bold text-accent mb-4">🌟 Parte 2: Create</h3>
-          <p className="text-base text-foreground font-medium mb-4">
-            Agora é hora de ser criativo! Escolha uma palavra em inglês e crie uma frase simples. 
-            Você pode misturar inglês e português se precisar.
-          </p>
-
-          <div className="bg-card p-5 rounded-lg mb-4">
-            <p className="text-sm font-semibold text-muted-foreground mb-3">Exemplos:</p>
-            <ul className="space-y-2 text-foreground">
-              <li className="flex items-start gap-2">
-                <span className="text-primary">•</span>
-                <span>"Jesus gives me <strong className="text-primary">PEACE</strong>."</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary">•</span>
-                <span>"Eu tenho <strong className="text-primary">FAITH</strong> in God."</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary">•</span>
-                <span>"God's <strong className="text-primary">LOVE</strong> é para sempre."</span>
-              </li>
-            </ul>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="bg-card p-3 rounded-xl border border-border">
+            <p className="font-bold text-sm text-foreground mb-2">✍️ Minha frase criativa:</p>
+            <div className="space-y-1">
+              <div className="border-b-2 border-dashed border-primary/30 h-8"></div>
+              <div className="border-b-2 border-dashed border-primary/30 h-8"></div>
+            </div>
           </div>
 
-          <div className="space-y-4">
-            <div className="bg-card p-5 rounded-lg">
-              <p className="font-semibold text-foreground mb-3">✍️ Minha frase criativa:</p>
-              <div className="space-y-2">
-                <div className="border-b-2 border-dashed border-primary/40 h-14"></div>
-                <div className="border-b-2 border-dashed border-primary/40 h-14"></div>
-              </div>
-            </div>
-
-            <div className="bg-card p-5 rounded-lg border-2 border-dashed border-accent/30 min-h-[150px]">
-              <p className="font-semibold text-foreground mb-3">🎨 Desenhe algo que representa sua frase:</p>
-              <div className="h-32 flex items-center justify-center text-muted-foreground text-sm">
-                [Espaço para desenho]
-              </div>
+          <div className="bg-card p-3 rounded-xl border-2 border-dashed border-accent/40">
+            <p className="font-bold text-sm text-foreground mb-1">🎨 Desenhe sua frase:</p>
+            <div className="h-16 flex items-center justify-center text-xs text-muted-foreground">
+              [Espaço para desenho]
             </div>
           </div>
         </div>

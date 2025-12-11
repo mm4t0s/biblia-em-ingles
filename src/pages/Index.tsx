@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Sparkles } from "lucide-react";
 import CoverPage from "@/components/pages/CoverPage";
 import OrientationPage from "@/components/pages/OrientationPage";
 import VocabularyQuizPage from "@/components/pages/VocabularyQuizPage";
@@ -15,19 +15,22 @@ import FamilyChallengePage from "@/components/pages/FamilyChallengePage";
 
 const Index = () => {
   const [currentPage, setCurrentPage] = useState(0);
+  const printRef = useRef<HTMLDivElement>(null);
 
   const pages = [
-    <CoverPage key="cover" />,
-    <OrientationPage key="orientation" />,
-    <VocabularyQuizPage key="vocab-quiz" />,
-    <CompleteSentencesPage key="complete" />,
-    <StoryPage key="story" />,
-    <ColoringPage key="coloring" />,
-    <ConnectionReflectionPage key="connection" />,
-    <TraceCreatePage key="trace-create" />,
-    <WordSearchPage key="word-search" />,
-    <FamilyChallengePage key="family" />,
+    { component: <CoverPage key="cover" />, isActivity: false },
+    { component: <OrientationPage key="orientation" />, isActivity: false },
+    { component: <VocabularyQuizPage key="vocab-quiz" />, isActivity: true },
+    { component: <CompleteSentencesPage key="complete" />, isActivity: true },
+    { component: <StoryPage key="story" />, isActivity: true },
+    { component: <ColoringPage key="coloring" />, isActivity: true },
+    { component: <ConnectionReflectionPage key="connection" />, isActivity: true },
+    { component: <TraceCreatePage key="trace-create" />, isActivity: true },
+    { component: <WordSearchPage key="word-search" />, isActivity: true },
+    { component: <FamilyChallengePage key="family" />, isActivity: true },
   ];
+
+  const activityPages = pages.filter(p => p.isActivity);
 
   const nextPage = () => {
     if (currentPage < pages.length - 1) {
@@ -41,12 +44,12 @@ const Index = () => {
     }
   };
 
-  const handlePrint = () => {
+  const handleDownloadAll = () => {
     window.print();
   };
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-pink/10 via-background to-heaven/10 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-2">
@@ -55,47 +58,52 @@ const Index = () => {
               disabled={currentPage === 0}
               variant="outline"
               size="icon"
-              className="rounded-full"
+              className="rounded-full bg-card hover:bg-primary hover:text-primary-foreground transition-all duration-300 border-2 border-primary/30"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <span className="text-sm text-muted-foreground">
-              Página {currentPage + 1} de {pages.length}
+            <span className="text-sm font-medium text-foreground bg-card px-4 py-2 rounded-full border-2 border-primary/20">
+              ✨ Página {currentPage + 1} de {pages.length}
             </span>
             <Button
               onClick={nextPage}
               disabled={currentPage === pages.length - 1}
               variant="outline"
               size="icon"
-              className="rounded-full"
+              className="rounded-full bg-card hover:bg-primary hover:text-primary-foreground transition-all duration-300 border-2 border-primary/30"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
-          <Button onClick={handlePrint} variant="outline" className="gap-2">
-            <Printer className="h-4 w-4" />
-            Imprimir
+          <Button 
+            onClick={handleDownloadAll} 
+            className="gap-2 bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl rounded-full px-6"
+          >
+            <Download className="h-4 w-4" />
+            <Sparkles className="h-3 w-3" />
+            Baixar Atividades
           </Button>
         </div>
 
-        <Card className="shadow-[var(--shadow-soft)] overflow-hidden print:shadow-none print:border-0">
-          <div className="aspect-[210/297] bg-card p-12 print:p-8">
-            {pages[currentPage]}
+        {/* Preview visible */}
+        <Card className="shadow-[var(--shadow-playful)] overflow-hidden print:hidden border-4 border-primary/20 rounded-2xl">
+          <div className="aspect-[210/297] bg-card p-8 overflow-y-auto">
+            {pages[currentPage].component}
           </div>
         </Card>
-      </div>
 
-      <style>{`
-        @media print {
-          body {
-            margin: 0;
-            padding: 0;
-          }
-          .print\\:hidden {
-            display: none !important;
-          }
-        }
-      `}</style>
+        {/* Print version - all activity pages */}
+        <div className="hidden print:block" ref={printRef}>
+          {activityPages.map((page, index) => (
+            <div 
+              key={index} 
+              className="print-page w-full h-[297mm] bg-card p-8 overflow-hidden"
+            >
+              {page.component}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };

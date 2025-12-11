@@ -1,69 +1,81 @@
+import { Link2, MessageCircleHeart } from "lucide-react";
+
 const ConnectionReflectionPage = () => {
   const verses = [
-    "Deus cuida do meu coração e me acalma.",
-    "Mesmo no escuro, Jesus está comigo.",
-    "Deus me ama todos os dias.",
-    "Posso confiar que Deus tem um plano bom para mim.",
-    "Jesus me ajuda a não desistir."
+    { text: "Deus cuida do meu coração e me acalma.", emoji: "😌" },
+    { text: "Mesmo no escuro, Jesus está comigo.", emoji: "💡" },
+    { text: "Deus me ama todos os dias.", emoji: "💕" },
+    { text: "Posso confiar que Deus tem um plano bom para mim.", emoji: "🌟" },
+    { text: "Jesus me ajuda a não desistir.", emoji: "💪" }
   ];
 
-  const words = ["LOVE", "PEACE", "LIGHT", "HOPE", "FAITH"];
+  const words = [
+    { word: "LOVE", color: "bg-love text-primary-foreground" },
+    { word: "PEACE", color: "bg-heaven text-primary-foreground" },
+    { word: "LIGHT", color: "bg-light text-foreground" },
+    { word: "HOPE", color: "bg-growth text-primary-foreground" },
+    { word: "FAITH", color: "bg-purple text-primary-foreground" }
+  ];
 
   return (
-    <div className="h-full flex flex-col justify-start space-y-6 px-4 overflow-y-auto">
-      <h2 className="text-3xl font-bold text-primary mb-2">Ligue a palavra em inglês ao versículo certo</h2>
-
-      <div className="bg-light/20 p-5 rounded-lg">
-        <p className="text-base text-foreground font-medium">
-          🔗 <strong>Instrução:</strong> Leia cada frase e pense: qual palavra em inglês combina melhor com ela? 
-          Desenhe uma linha ligando ou escreva a palavra ao lado.
-        </p>
+    <div className="h-full flex flex-col justify-start space-y-3 px-2 overflow-y-auto">
+      <div className="flex items-center gap-3">
+        <div className="bg-gradient-to-r from-purple to-heaven p-2 rounded-xl">
+          <Link2 className="h-6 w-6 text-primary-foreground" />
+        </div>
+        <h2 className="text-xl font-black bg-gradient-to-r from-purple to-heaven text-transparent bg-clip-text">
+          🔗 Ligue a Palavra ao Versículo!
+        </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-4">
-          <h3 className="text-xl font-bold text-center text-primary mb-4">Frases bíblicas</h3>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
+          <h3 className="text-sm font-bold text-center text-foreground bg-pink/20 py-1 rounded-lg">📖 Frases bíblicas</h3>
           {verses.map((verse, index) => (
             <div
               key={index}
-              className="bg-gradient-to-r from-heaven/15 to-light/15 p-5 rounded-lg border-l-4 border-primary min-h-[80px] flex items-center"
+              className="bg-gradient-to-r from-heaven/10 to-pink/10 p-2 rounded-xl border-l-4 border-primary text-sm"
             >
-              <p className="text-base text-foreground font-medium">{verse}</p>
+              <span className="mr-1">{verse.emoji}</span>
+              <span className="text-foreground">{verse.text}</span>
             </div>
           ))}
         </div>
 
-        <div className="space-y-4">
-          <h3 className="text-xl font-bold text-center text-secondary mb-4">Palavras em inglês</h3>
-          {words.map((word, index) => (
+        <div className="space-y-2">
+          <h3 className="text-sm font-bold text-center text-foreground bg-growth/20 py-1 rounded-lg">🌟 Palavras em inglês</h3>
+          {words.map((item, index) => (
             <div
               key={index}
-              className="bg-gradient-to-r from-growth/20 to-secondary/15 p-5 rounded-lg border-2 border-secondary/40 min-h-[80px] flex items-center justify-center"
+              className={`${item.color} p-2 rounded-xl text-center font-black text-lg shadow-md hover:scale-105 transition-transform`}
             >
-              <p className="text-2xl font-bold text-secondary">{word}</p>
+              {item.word}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="bg-love/20 p-6 rounded-xl border-l-4 border-accent space-y-5 mt-6">
-        <h3 className="text-xl font-bold text-foreground mb-4">💭 Perguntas para reflexão:</h3>
+      <div className="bg-gradient-to-br from-love/15 via-card to-purple/15 p-3 rounded-xl border-2 border-accent/30 space-y-3">
+        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+          <MessageCircleHeart className="h-5 w-5 text-accent" />
+          💭 Perguntas para reflexão:
+        </h3>
         
-        <div className="space-y-4">
-          <div className="bg-card p-5 rounded-lg">
-            <p className="font-semibold text-foreground mb-3">
+        <div className="space-y-2">
+          <div className="bg-card p-3 rounded-xl border border-border">
+            <p className="font-bold text-sm text-foreground mb-2">
               1. Qual dessas palavras em inglês mais fala com você hoje? Por quê?
             </p>
-            <div className="border-b-2 border-dashed border-muted-foreground/30 h-16"></div>
+            <div className="border-b-2 border-dashed border-primary/30 h-10"></div>
           </div>
 
-          <div className="bg-card p-5 rounded-lg">
-            <p className="font-semibold text-foreground mb-3">
+          <div className="bg-card p-3 rounded-xl border border-border">
+            <p className="font-bold text-sm text-foreground mb-2">
               2. Escreva uma pequena oração usando uma das palavras (LOVE, PEACE, LIGHT, HOPE, FAITH):
             </p>
-            <div className="space-y-2">
-              <div className="border-b-2 border-dashed border-muted-foreground/30 h-12"></div>
-              <div className="border-b-2 border-dashed border-muted-foreground/30 h-12"></div>
+            <div className="space-y-1">
+              <div className="border-b-2 border-dashed border-primary/30 h-8"></div>
+              <div className="border-b-2 border-dashed border-primary/30 h-8"></div>
             </div>
           </div>
         </div>
