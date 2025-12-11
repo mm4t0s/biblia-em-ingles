@@ -15,52 +15,51 @@ const VocabularyQuizPage = () => {
   ];
 
   const quiz = [
-    { question: "Qual palavra em inglês significa AMOR?", options: ["PEACE", "LOVE", "LIGHT"] },
-    { question: "Qual palavra em inglês significa PAZ?", options: ["HOPE", "FAITH", "PEACE"] },
-    { question: "Qual palavra em inglês significa LUZ?", options: ["LIGHT", "PRAYER", "GRACE"] },
-    { question: "Qual palavra em inglês significa FÉ?", options: ["FAITH", "HOPE", "TRUTH"] },
-    { question: "Qual palavra em inglês significa ESPERANÇA?", options: ["LOVE", "HOPE", "GOD"] },
-    { question: "Qual palavra em inglês significa ORAÇÃO?", options: ["PRAYER", "PEACE", "GRACE"] },
-    { question: "Qual palavra em inglês significa GRAÇA?", options: ["TRUTH", "GRACE", "LIGHT"] },
+    { question: "AMOR?", options: ["PEACE", "LOVE", "LIGHT"] },
+    { question: "PAZ?", options: ["HOPE", "FAITH", "PEACE"] },
+    { question: "LUZ?", options: ["LIGHT", "PRAYER", "GRACE"] },
+    { question: "FÉ?", options: ["FAITH", "HOPE", "TRUTH"] },
+    { question: "ESPERANÇA?", options: ["LOVE", "HOPE", "GOD"] },
+    { question: "ORAÇÃO?", options: ["PRAYER", "PEACE", "GRACE"] },
   ];
 
   return (
-    <div className="h-full flex flex-col justify-start space-y-4 px-2 overflow-y-auto">
-      <div className="flex items-center gap-3">
-        <div className="bg-gradient-to-r from-heaven to-teal p-2 rounded-xl">
-          <Sparkles className="h-6 w-6 text-primary-foreground" />
+    <div className="h-full flex flex-col justify-start space-y-2 sm:space-y-4 px-1 sm:px-2 overflow-y-auto">
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
+        <div className="bg-gradient-to-r from-heaven to-teal p-1.5 sm:p-2 rounded-lg sm:rounded-xl">
+          <Sparkles className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
-        <h2 className="text-2xl font-black bg-gradient-to-r from-heaven to-teal text-transparent bg-clip-text">
+        <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-heaven to-teal text-transparent bg-clip-text text-center">
           Palavras Bíblicas em Inglês
         </h2>
       </div>
 
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid grid-cols-5 gap-1 sm:gap-2">
         {vocabulary.map((word, index) => (
           <div
             key={index}
-            className={`${word.color} border-2 p-2 rounded-xl text-center transform hover:scale-105 transition-all duration-300`}
+            className={`${word.color} border p-1 sm:p-2 rounded-lg sm:rounded-xl text-center`}
           >
-            <p className="text-sm font-black text-foreground">{word.english}</p>
-            <p className="text-xs text-muted-foreground">{word.portuguese}</p>
+            <p className="text-[10px] sm:text-sm font-black text-foreground">{word.english}</p>
+            <p className="text-[8px] sm:text-xs text-muted-foreground">{word.portuguese}</p>
           </div>
         ))}
       </div>
 
-      <div className="bg-gradient-to-br from-pink/10 via-card to-purple/10 p-3 rounded-2xl border-2 border-primary/20">
-        <h3 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-growth" />
+      <div className="bg-gradient-to-br from-pink/10 via-card to-purple/10 p-2 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-primary/20">
+        <h3 className="text-sm sm:text-lg font-bold text-foreground mb-2 sm:mb-3 flex items-center justify-center gap-2">
+          <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-growth" />
           ✏️ Marque a resposta correta:
         </h3>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
           {quiz.map((item, index) => (
-            <div key={index} className="bg-card p-3 rounded-xl border-2 border-border hover:border-primary/40 transition-all">
-              <p className="font-bold text-sm text-foreground mb-2">{item.question}</p>
-              <div className="space-y-1">
+            <div key={index} className="bg-card p-2 sm:p-3 rounded-lg sm:rounded-xl border border-border">
+              <p className="font-bold text-[10px] sm:text-sm text-foreground mb-1 sm:mb-2 text-center">{item.question}</p>
+              <div className="space-y-0.5 sm:space-y-1">
                 {item.options.map((option, optIndex) => (
-                  <div key={optIndex} className="flex items-center gap-2">
-                    <div className="w-4 h-4 border-2 border-primary rounded-md flex-shrink-0 hover:bg-primary/20 transition-colors"></div>
-                    <span className="text-xs text-foreground font-medium">{option}</span>
+                  <div key={optIndex} className="flex items-center gap-1 sm:gap-2 justify-center">
+                    <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-primary rounded-sm flex-shrink-0"></div>
+                    <span className="text-[9px] sm:text-xs text-foreground font-medium">{option}</span>
                   </div>
                 ))}
               </div>
