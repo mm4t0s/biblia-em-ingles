@@ -19,7 +19,7 @@ const MemoryGamePage = () => {
           <Puzzle className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-pink to-love text-transparent bg-clip-text text-center">
-          🎮 Jogo da Memória!
+          Jogo da Memória!
         </h2>
       </div>
 

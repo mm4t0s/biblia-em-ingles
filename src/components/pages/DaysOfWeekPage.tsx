@@ -18,7 +18,7 @@ const DaysOfWeekPage = () => {
           <Calendar className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-teal to-heaven text-transparent bg-clip-text text-center">
-          📅 Dias da Semana!
+          Dias da Semana!
         </h2>
       </div>
 

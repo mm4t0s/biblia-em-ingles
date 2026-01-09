@@ -48,20 +48,35 @@ const VocabularyQuizPage = () => {
 
       <div className="bg-gradient-to-br from-pink/10 via-card to-purple/10 p-2 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-primary/20">
         <h3 className="text-sm sm:text-lg font-bold text-foreground mb-2 sm:mb-3 flex items-center justify-center gap-2">
-          <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-growth" />
           ✏️ Marque a resposta correta:
         </h3>
+
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
           {quiz.map((item, index) => (
-            <div key={index} className="bg-card p-2 sm:p-3 rounded-lg sm:rounded-xl border border-border">
-              <p className="font-bold text-[10px] sm:text-sm text-foreground mb-1 sm:mb-2 text-center">{item.question}</p>
-              <div className="space-y-0.5 sm:space-y-1">
-                {item.options.map((option, optIndex) => (
-                  <div key={optIndex} className="flex items-center gap-1 sm:gap-2 justify-center">
-                    <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-primary rounded-sm flex-shrink-0"></div>
-                    <span className="text-[9px] sm:text-xs text-foreground font-medium">{option}</span>
-                  </div>
-                ))}
+            <div
+              key={index}
+              className="bg-card p-2 sm:p-3 rounded-lg sm:rounded-xl border border-border"
+            >
+              <p className="font-bold text-[10px] sm:text-sm text-foreground mb-1 sm:mb-2 text-center">
+                {item.question}
+              </p>
+
+              {/* ✅ bloco centralizado */}
+              <div className="flex justify-center">
+                {/* ✅ largura do conteúdo (w-fit) e itens alinhados à esquerda */}
+                <div className="w-fit space-y-0.5 sm:space-y-1">
+                  {item.options.map((option, optIndex) => (
+                    <div
+                      key={optIndex}
+                      className="flex items-center gap-1 sm:gap-2 justify-start"
+                    >
+                      <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-primary rounded-sm flex-shrink-0" />
+                      <span className="text-[9px] sm:text-xs text-foreground font-medium">
+                        {option}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

@@ -16,7 +16,7 @@ const TraceCreatePage = () => {
           <PenTool className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-teal to-growth text-transparent bg-clip-text text-center">
-          ✏️ Escreva e Crie!
+          Escreva e Crie!
         </h2>
       </div>
 

@@ -30,7 +30,7 @@ const WordSearchPage = () => {
           <Search className="h-4 w-4 sm:h-6 sm:w-6 text-foreground" />
         </div>
         <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-orange to-light text-transparent bg-clip-text text-center">
-          🔍 Caça-Palavras Bíblico!
+          Caça-Palavras Bíblico!
         </h2>
       </div>
 

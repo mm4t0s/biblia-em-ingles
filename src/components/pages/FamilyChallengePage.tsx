@@ -11,7 +11,7 @@ const FamilyChallengePage = () => {
           <Trophy className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-xl font-black bg-gradient-to-r from-love to-accent text-transparent bg-clip-text text-center">
-          🏆 Desafio em Família - 7 Dias!
+          Desafio em Família - 7 Dias!
         </h2>
       </div>
 
@@ -42,7 +42,7 @@ const FamilyChallengePage = () => {
       <div className="bg-card p-2 sm:p-3 rounded-lg sm:rounded-xl border-2 border-dashed border-primary/30 flex-1">
         <h3 className="text-[10px] sm:text-sm font-bold text-foreground mb-1.5 sm:mb-2 flex items-center justify-center gap-1 sm:gap-2">
           <Calendar className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
-          📝 Tabela dos 7 dias:
+          Tabela dos 7 dias:
         </h3>
 
         <div className="grid grid-cols-7 gap-0.5 sm:gap-1">

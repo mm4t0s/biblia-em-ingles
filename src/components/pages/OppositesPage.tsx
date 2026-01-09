@@ -24,7 +24,7 @@ const OppositesPage = () => {
           <ArrowLeftRight className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-heaven to-purple text-transparent bg-clip-text text-center">
-          ↔️ Opostos em Inglês!
+          Opostos em Inglês!
         </h2>
       </div>
 

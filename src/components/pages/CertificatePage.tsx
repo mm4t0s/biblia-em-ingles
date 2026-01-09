@@ -2,37 +2,24 @@ import { Award, Star, Heart, Sparkles } from "lucide-react";
 
 const CertificatePage = () => {
   return (
-    <div className="h-full flex flex-col items-center justify-center px-2 sm:px-4 bg-gradient-to-br from-light/20 via-card to-pink/20 rounded-xl sm:rounded-3xl relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 text-light animate-sparkle">
-        <Star className="h-4 w-4 sm:h-6 sm:w-6 fill-current" />
-      </div>
-      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 text-love animate-pulse-slow">
-        <Heart className="h-4 w-4 sm:h-6 sm:w-6 fill-current" />
-      </div>
-      <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 text-heaven animate-float">
-        <Star className="h-3 w-3 sm:h-5 sm:w-5 fill-current" />
-      </div>
-      <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 text-growth animate-sparkle">
-        <Sparkles className="h-3 w-3 sm:h-5 sm:w-5" />
-      </div>
+    <div className="w-full flex-1 flex-col items-center justify-center text-center px-2 sm:px-4 bg-gradient-to-br from-light/20 via-card to-pink/20 rounded-xl sm:rounded-3xl relative overflow-hidden">
 
-      <div className="bg-card p-4 sm:p-6 rounded-xl sm:rounded-3xl border-4 border-double border-primary shadow-2xl max-w-sm sm:max-w-lg w-full relative">
+      <div className="mx-auto mt-10 bg-card items-center text-center p-4 sm:p-6 rounded-xl sm:rounded-3xl border-4 border-double border-primary shadow-2xl max-w-sm sm:max-w-lg w-full relative">
         {/* Corner decorations */}
-        <div className="absolute -top-2 sm:-top-3 -left-2 sm:-left-3 bg-light text-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
+        <div className="absolute top-2 sm:top-3 left-2 sm:left-3 bg-light text-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
           <Star className="h-3 w-3 sm:h-5 sm:w-5 fill-current" />
         </div>
-        <div className="absolute -top-2 sm:-top-3 -right-2 sm:-right-3 bg-love text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
+        <div className="absolute top-2 sm:top-3 right-2 sm:right-3 bg-love text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
           <Heart className="h-3 w-3 sm:h-5 sm:w-5 fill-current" />
         </div>
-        <div className="absolute -bottom-2 sm:-bottom-3 -left-2 sm:-left-3 bg-heaven text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
+        <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 bg-heaven text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
           <Sparkles className="h-3 w-3 sm:h-5 sm:w-5" />
         </div>
-        <div className="absolute -bottom-2 sm:-bottom-3 -right-2 sm:-right-3 bg-growth text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
+        <div className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 bg-growth text-primary-foreground w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg">
           <Star className="h-3 w-3 sm:h-5 sm:w-5 fill-current" />
         </div>
 
-        <div className="text-center space-y-2 sm:space-y-4">
+        <div className="relative mx-autoitems-center text-center justify-center space-y-2 sm:space-y-4">
           <div className="flex justify-center">
             <div className="bg-gradient-to-r from-primary via-love to-secondary p-2 sm:p-3 rounded-full">
               <Award className="h-8 w-8 sm:h-12 sm:w-12 text-primary-foreground" />
@@ -41,7 +28,7 @@ const CertificatePage = () => {
 
           <div>
             <h1 className="text-xl sm:text-3xl font-black bg-gradient-to-r from-primary via-love to-secondary text-transparent bg-clip-text">
-              CERTIFICATE
+              CERTIFICADO
             </h1>
             <p className="text-[10px] sm:text-sm text-muted-foreground font-medium">Certificado de Conclusão</p>
           </div>
@@ -63,7 +50,7 @@ const CertificatePage = () => {
           <div className="flex justify-center gap-4 sm:gap-6 pt-1 sm:pt-2">
             <div className="text-center">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground">Data</p>
-              <div className="border-b border-foreground/30 w-14 sm:w-20 h-3 sm:h-4"></div>
+              <div className="border-b border-foreground/30 w-14 sm:w-20 h-3 sm:h-4 text-[8px] sm:text-[10px]">{new Date().toLocaleDateString()}</div>
             </div>
             <div className="text-center">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground">Assinatura</p>

@@ -24,7 +24,7 @@ const ConnectionReflectionPage = () => {
           <Link2 className="h-4 w-4 sm:h-6 sm:w-6 text-primary-foreground" />
         </div>
         <h2 className="text-lg sm:text-xl font-black bg-gradient-to-r from-purple to-heaven text-transparent bg-clip-text text-center">
-          🔗 Ligue a Palavra ao Versículo!
+          Ligue a Palavra ao Versículo!
         </h2>
       </div>
 
@@ -57,7 +57,6 @@ const ConnectionReflectionPage = () => {
 
       <div className="bg-gradient-to-br from-love/15 via-card to-purple/15 p-2 sm:p-3 rounded-lg sm:rounded-xl border-2 border-accent/30 space-y-2 sm:space-y-3">
         <h3 className="text-xs sm:text-base font-bold text-foreground flex items-center justify-center gap-2">
-          <MessageCircleHeart className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
           💭 Perguntas para reflexão:
         </h3>
         
