@@ -2,26 +2,26 @@ import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Download, Sparkles } from "lucide-react";
-import Capa from "@/components/pages/Capa";
-import OrientationPage from "@/components/pages/OrientationPage";
-import VocabularyQuizPage from "@/components/pages/VocabularyQuizPage";
-import CompleteSentencesPage from "@/components/pages/CompleteSentencesPage";
-import StoryPage from "@/components/pages/StoryPage";
-import ColoringPage from "@/components/pages/ColoringPage";
-import ConnectionReflectionPage from "@/components/pages/ConnectionReflectionPage";
-import TraceCreatePage from "@/components/pages/TraceCreatePage";
-import WordSearchPage from "@/components/pages/WordSearchPage";
-import FamilyChallengePage from "@/components/pages/FamilyChallengePage";
-import CrosswordPage from "@/components/pages/CrosswordPage";
-import OppositesPage from "@/components/pages/OppositesPage";
-import BibleVersesPage from "@/components/pages/BibleVersesPage";
-import MemoryGamePage from "@/components/pages/MemoryGamePage";
-import DecodeMessagePage from "@/components/pages/DecodeMessagePage";
-import DrawAndLabelPage from "@/components/pages/DrawAndLabelPage";
-import BibleCharactersPage from "@/components/pages/BibleCharactersPage";
-import DaysOfWeekPage from "@/components/pages/DaysOfWeekPage";
-import NumbersPage from "@/components/pages/NumbersPage";
-import CertificatePage from "@/components/pages/CertificatePage";
+import Capa from "@/components/pages/01-Capa";
+import OrientationPage from "@/components/pages/02-Orientacao";
+import VocabularyQuizPage from "@/components/pages/03-Vocabulario";
+import CompleteSentencesPage from "@/components/pages/04-Complete";
+import StoryPage from "@/components/pages/05-Historia";
+import ColoringPage from "@/components/pages/06-Colorir";
+import ConnectionReflectionPage from "@/components/pages/07-Ligacao";
+import TraceCreatePage from "@/components/pages/08-Trace";
+import WordSearchPage from "@/components/pages/09-CacaPalavras";
+import FamilyChallengePage from "@/components/pages/10-Desafio";
+import CrosswordPage from "@/components/pages/11-Cruzadinha";
+import OppositesPage from "@/components/pages/12-Opostos";
+import BibleVersesPage from "@/components/pages/13-Versiculos";
+import MemoryGamePage from "@/components/pages/14-Memoria";
+import DecodeMessagePage from "@/components/pages/15-Decodifique";
+import DrawAndLabelPage from "@/components/pages/16-Desenhe";
+import BibleCharactersPage from "@/components/pages/17-Personagens";
+import DaysOfWeekPage from "@/components/pages/18-Dias";
+import NumbersPage from "@/components/pages/19-Numeros";
+import CertificatePage from "@/components/pages/20-Certificado";
 
 const Index = () => {
   const [currentPage, setCurrentPage] = useState(0);
@@ -72,6 +72,29 @@ const Index = () => {
     { component: <DaysOfWeekPage key="days" />, isActivity: true, title: "Dias" },
     { component: <NumbersPage key="numbers" />, isActivity: true, title: "Números" },
     { component: <CertificatePage key="certificate" />, isActivity: true, title: "Certificado" },
+  ];
+
+  const printPages = [
+    { component: <Capa key="capaPrint" />, isActivity: true, title: "Capa" },
+    { component: <OrientationPage key="orientationPrint" />, isActivity: false, title: "Orientação" },
+    { component: <VocabularyQuizPage key="vocab-quizPrint" />, isActivity: true, title: "Vocabulário" },
+    { component: <CompleteSentencesPage key="completePrint" />, isActivity: true, title: "Complete" },
+    { component: <StoryPage key="storyPrint" />, isActivity: true, title: "História" },
+    { component: <ColoringPage key="coloringPrint" />, isActivity: true, title: "Colorir" },
+    { component: <ConnectionReflectionPage key="connectionPrint" />, isActivity: true, title: "Ligação" },
+    { component: <TraceCreatePage key="trace-createPrint" />, isActivity: true, title: "Trace" },
+    { component: <WordSearchPage key="word-searchPrint" />, isActivity: true, title: "Caça-palavras" },
+    { component: <FamilyChallengePage key="familyPrint" />, isActivity: true, title: "Desafio" },
+    { component: <CrosswordPage key="crosswordPrint" />, isActivity: true, title: "Cruzadinha" },
+    { component: <OppositesPage key="oppositesPrint" />, isActivity: true, title: "Opostos" },
+    { component: <BibleVersesPage key="bible-versesPrint" />, isActivity: true, title: "Versículos" },
+    { component: <MemoryGamePage key="memory-gamePrint" />, isActivity: true, title: "Memória" },
+    { component: <DecodeMessagePage key="decodePrint" />, isActivity: true, title: "Decodifique" },
+    { component: <DrawAndLabelPage key="drawPrint" />, isActivity: true, title: "Desenhe" },
+    { component: <BibleCharactersPage key="charactersPrint" />, isActivity: true, title: "Personagens" },
+    { component: <DaysOfWeekPage key="daysPrint" />, isActivity: true, title: "Dias" },
+    { component: <NumbersPage key="numbersPrint" />, isActivity: true, title: "Números" },
+    { component: <CertificatePage key="certificatePrint" />, isActivity: true, title: "Certificado" },
   ];
 
   const activityPages = pages.filter(p => p.isActivity);
